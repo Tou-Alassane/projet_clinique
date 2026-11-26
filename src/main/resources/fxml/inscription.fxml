@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.InscriptionController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="580" prefHeight="720"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <VBox styleClass="header" alignment="CENTER" spacing="4">
+            <padding><Insets top="22" right="24" bottom="22" left="24"/></padding>
+            <Label text="✚" styleClass="logo-icon"/>
+            <Label text="MIAGE Health" styleClass="logo-title"/>
+            <Label text="Enregistrer un nouveau médecin" styleClass="logo-subtitle"/>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: linear-gradient(to bottom, #D8EEEF, #EFF7F8 35%, #EFF7F8); -fx-background: #EFF7F8;"
+                    hbarPolicy="NEVER" styleClass="login-wrapper">
+            <VBox alignment="CENTER" style="-fx-background-color: transparent;">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <VBox spacing="14" styleClass="login-card">
+                    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+                    <Label text="Fiche médecin" styleClass="section-title"/>
+                    <Label text="Réservé à l'administration. Le médecin utilisera ces identifiants pour accéder à son espace."
+                           styleClass="hint-label" wrapText="true"/>
+                    <GridPane hgap="12" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120"/>
+                            <ColumnConstraints minWidth="300" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Nom *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNom" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Prénom *" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPrenom" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Contact" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtContact" promptText="07 XX XX XX XX" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="CNI" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCni" promptText="N° carte d'identité" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Email" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtEmail" promptText="Optionnel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <Label text="Spécialité *" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtSpecialite" promptText="ex: Médecine générale, Cardiologie" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        <Label text="Grade *" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtGrade" promptText="ex: Praticien, Spécialiste" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                        <Label text="Identifiant *" styleClass="field-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtLogin" promptText="ex: dr.konan" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                        <Label text="Mot de passe *" styleClass="field-label" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                        <PasswordField fx:id="txtPassword" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                        <Label text="Confirmation *" styleClass="field-label" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                        <PasswordField fx:id="txtConfirm" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <Label fx:id="lblErreur" styleClass="error-label" visible="false" managed="false" wrapText="true" maxWidth="360"/>
+                    <Label fx:id="lblSucces" styleClass="success-label" visible="false" managed="false" wrapText="true" maxWidth="360"/>
+                    <Button text="Enregistrer le médecin" onAction="#onInscription" styleClass="btn-success" maxWidth="Infinity"/>
+                    <HBox alignment="CENTER" spacing="16">
+                        <Hyperlink text="← Retour à l'administration" onAction="#retourAccueil"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.InterventionsController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1050" prefHeight="680"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="🏥  Gestion des Interventions &amp; Salles" styleClass="page-title"/>
+        </HBox>
+    </top>
+    <center>
+        <HBox spacing="20" styleClass="page-content"
+              style="-fx-background-color: #EFF7F8;"
+              maxHeight="Infinity">
+            <!-- Liste et Actions sur les interventions -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="Registre des interventions chirurgicales et soins en observation" styleClass="section-title"/>
+                <TableView fx:id="tableInterventions" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colDate" text="Date &amp; Heure" prefWidth="140"/>
+                        <TableColumn fx:id="colPatient" text="Patient" prefWidth="160"/>
+                        <TableColumn fx:id="colMedecin" text="Praticien" prefWidth="160"/>
+                        <TableColumn fx:id="colSalle" text="Salle" prefWidth="130"/>
+                        <TableColumn fx:id="colType" text="Type" prefWidth="130"/>
+                        <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10">
+                    <Button text="▶  Démarrer l'intervention" onAction="#demarrerIntervention" styleClass="btn-primary"/>
+                    <Button text="✓  Terminer l'intervention" onAction="#terminerIntervention" styleClass="btn-success"/>
+                </HBox>
+            </VBox>
+
+            <!-- Formulaire de planification -->
+            <ScrollPane fitToWidth="true" prefWidth="340" maxWidth="340"
+                        style="-fx-background-color: transparent; -fx-background: transparent;"
+                        hbarPolicy="NEVER">
+            <VBox spacing="10" prefWidth="340" styleClass="panel-form">
+                <Label text="Planifier une intervention" styleClass="section-title"/>
+                <Label text="Patient" styleClass="field-label"/>
+                <ComboBox fx:id="cbPatient" promptText="Choisir un patient..." maxWidth="Infinity"/>
+                <Label text="Praticien" styleClass="field-label"/>
+                <ComboBox fx:id="cbMedecin" promptText="Choisir le médecin..." maxWidth="Infinity"/>
+                <Label text="Salle Spécialisée" styleClass="field-label"/>
+                <ComboBox fx:id="cbSalle" promptText="Choisir la salle..." maxWidth="Infinity"/>
+                <Label text="Date" styleClass="field-label"/>
+                <DatePicker fx:id="dpDate" maxWidth="Infinity"/>
+                <Label text="Heure" styleClass="field-label"/>
+                <TextField fx:id="txtHeure" promptText="ex: 08:30"/>
+                <Label text="Type d'intervention" styleClass="field-label"/>
+                <TextField fx:id="txtType" promptText="ex: Chirurgie mineure, Accouchement"/>
+                <Label text="Description / Notes" styleClass="field-label"/>
+                <TextArea fx:id="txtDescription" prefHeight="80" promptText="Détails de l'acte médical..."/>
+                <Button text="💾 Planifier l'intervention" onAction="#planifier" maxWidth="Infinity" styleClass="btn-primary"/>
+            </VBox>
+            </ScrollPane>
+        </HBox>
+    </center>
+</BorderPane>

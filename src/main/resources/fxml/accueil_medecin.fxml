@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.AccueilMedecinController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="14" right="28" bottom="14" left="28"/></padding>
+            <Label text="🩺" style="-fx-font-size: 28px;"/>
+            <VBox spacing="2">
+                <Label fx:id="lblMedecin" text="Dr —" styleClass="logo-title"/>
+                <Label fx:id="lblSpecialite" text="Spécialité" styleClass="logo-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🩺 Mes consultations" onAction="#ouvrirConsultations" styleClass="btn-header"/>
+            <Button text="Déconnexion" onAction="#deconnecter" styleClass="btn-header"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" style="-fx-background-color: #EFF7F8;" maxHeight="Infinity">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+            <TabPane fx:id="tabPane" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+
+                <!-- ═══ Onglet 1 : RDV du jour ═══ -->
+                <Tab text="📅  Rendez-vous du jour">
+                    <VBox spacing="12" style="-fx-padding: 16;">
+                        <Label text="Consultations planifiées aujourd'hui" styleClass="section-title"/>
+                        <TableView fx:id="tableRdvJour" VBox.vgrow="ALWAYS" prefHeight="300">
+                            <columns>
+                                <TableColumn fx:id="colJourDate"    text="Heure"     prefWidth="130"/>
+                                <TableColumn fx:id="colJourPatient" text="Patient"   prefWidth="200"/>
+                                <TableColumn fx:id="colJourTel"     text="Téléphone" prefWidth="130"/>
+                                <TableColumn fx:id="colJourMotif"   text="Motif"     prefWidth="220"/>
+                                <TableColumn fx:id="colJourStatut"  text="Statut"    prefWidth="110"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- ═══ Onglet 2 : RDV à venir ═══ -->
+                <Tab text="🗓️  Rendez-vous à venir">
+                    <VBox spacing="12" style="-fx-padding: 16;">
+                        <Label text="Prochains rendez-vous planifiés" styleClass="section-title"/>
+                        <TableView fx:id="tableRdvAvenir" VBox.vgrow="ALWAYS" prefHeight="300">
+                            <columns>
+                                <TableColumn fx:id="colAvenirDate"    text="Date / Heure" prefWidth="150"/>
+                                <TableColumn fx:id="colAvenirPatient" text="Patient"      prefWidth="200"/>
+                                <TableColumn fx:id="colAvenirMotif"   text="Motif"        prefWidth="250"/>
+                                <TableColumn fx:id="colAvenirStatut"  text="Statut"       prefWidth="130"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- ═══ Onglet 3 : Reporter un RDV ═══ -->
+                <Tab text="🔄  Reporter un RDV">
+                    <ScrollPane fitToWidth="true"
+                                style="-fx-background-color: transparent; -fx-background: transparent;"
+                                hbarPolicy="NEVER">
+                        <VBox spacing="16" style="-fx-padding: 24;">
+                            <Label text="Reporter un rendez-vous" styleClass="section-title"/>
+                            <Label text="Sélectionnez d'abord le RDV dans l'onglet 'Rendez-vous du jour' ou 'À venir', puis remplissez ce formulaire."
+                                   styleClass="hint-label" wrapText="true"/>
+
+                            <VBox spacing="12" styleClass="panel-form">
+                                <Label text="Nouvelle date" styleClass="field-label"/>
+                                <DatePicker fx:id="dpNouvelleDate" maxWidth="300"/>
+                                <Label text="Nouvelle heure (HH:mm)" styleClass="field-label"/>
+                                <TextField fx:id="txtNouvelleHeure" promptText="ex: 14:30" maxWidth="150"/>
+                                <Label text="Motif du report" styleClass="field-label"/>
+                                <TextField fx:id="txtMotifReport"
+                                           promptText="Ex: Absence médicale, urgence, indisponibilité..."
+                                           maxWidth="Infinity"/>
+                                <Button text="🔄 Confirmer le report" onAction="#reporterRdv"
+                                        styleClass="btn-primary" maxWidth="300"/>
+                            </VBox>
+
+                            <Label fx:id="lblInfoReport" styleClass="success-label"
+                                   visible="false" managed="false" wrapText="true"/>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+
+            </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

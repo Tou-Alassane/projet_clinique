@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.RendezVousController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1050" prefHeight="680"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="📅  Rendez-vous" styleClass="page-title"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="16" styleClass="page-content"
+              style="-fx-background-color: #EFF7F8;"
+              VBox.vgrow="ALWAYS" maxHeight="Infinity">
+            <Label text="Planning des consultations" styleClass="section-title"/>
+            <TableView fx:id="tableRdv" VBox.vgrow="ALWAYS" prefHeight="340">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date / Heure" prefWidth="160"/>
+                    <TableColumn fx:id="colPatient" text="Patient" prefWidth="200"/>
+                    <TableColumn fx:id="colMedecin" text="Médecin" prefWidth="200"/>
+                    <TableColumn fx:id="colMotif" text="Motif" prefWidth="250"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <VBox spacing="12" styleClass="panel-form">
+                <Label text="Planifier un rendez-vous" styleClass="section-title"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Patient" styleClass="field-label"/>
+                        <ComboBox fx:id="cbPatient" promptText="Sélectionner un patient" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Médecin" styleClass="field-label"/>
+                        <ComboBox fx:id="cbMedecin" promptText="Sélectionner un médecin" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Date" styleClass="field-label"/>
+                        <DatePicker fx:id="dpDate"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Heure" styleClass="field-label"/>
+                        <TextField fx:id="txtHeure" promptText="HH:mm" prefWidth="80"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Motif" styleClass="field-label"/>
+                        <TextField fx:id="txtMotif" promptText="Motif de la visite" maxWidth="Infinity"/>
+                    </VBox>
+                    <CheckBox fx:id="chkUrgence" text="⚡ Urgence" style="-fx-padding: 18 0 0 0;"/>
+                    <Button text="Planifier" onAction="#planifier" styleClass="btn-success" style="-fx-padding: 18 0 0 0;"/>
+                    <Button text="✓ Confirmer sélection" onAction="#confirmer" styleClass="btn-primary" style="-fx-padding: 18 0 0 0;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

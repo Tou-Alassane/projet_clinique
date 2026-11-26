@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.PatientsController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1080" prefHeight="720"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="14" right="28" bottom="14" left="28"/></padding>
+            <Label text="✚" styleClass="logo-icon"/>
+            <VBox spacing="2">
+                <Label text="MIAGE Health — Gestion des patients" styleClass="logo-title"/>
+                <Label fx:id="lblUtilisateur" text="" styleClass="logo-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Accueil" onAction="#retour" styleClass="btn-header"/>
+            <Button text="Déconnexion" onAction="#deconnecter" styleClass="btn-header"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: #EFF7F8; -fx-background: #EFF7F8;" hbarPolicy="NEVER">
+            <VBox spacing="18" style="-fx-background-color: #EFF7F8;">
+                <padding><Insets top="18" right="24" bottom="24" left="24"/></padding>
+
+                <!-- ═══ Formulaire ═══ -->
+                <VBox spacing="12" styleClass="panel-form">
+                    <Label fx:id="lblTitreFiche" text="Fiche patient" styleClass="section-title"/>
+                    <Label text="La secrétaire enregistre le patient. Le numéro de dossier est généré automatiquement."
+                           styleClass="hint-label" wrapText="true"/>
+                    <GridPane hgap="18" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="110"/>
+                            <ColumnConstraints minWidth="220" hgrow="ALWAYS"/>
+                            <ColumnConstraints minWidth="110"/>
+                            <ColumnConstraints minWidth="220" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="N° dossier" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtDossier" editable="false" promptText="Généré automatiquement"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Date de naissance" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <HBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                            <ComboBox fx:id="cbJour"  promptText="Jour"  prefWidth="80"/>
+                            <ComboBox fx:id="cbMois"  promptText="Mois"  prefWidth="120"/>
+                            <ComboBox fx:id="cbAnnee" promptText="Année" prefWidth="95"/>
+                        </HBox>
+
+                        <Label text="Nom *" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNom" promptText="Nom de famille" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Prénom *" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtPrenom" promptText="Prénom" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                        <Label text="Lieu de naissance" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtLieu" promptText="Ville" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Sexe" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <ComboBox fx:id="cbSexe" promptText="M / F" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                        <Label text="CNI" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCni" promptText="N° carte d'identité" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Groupe sanguin" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtGroupe" promptText="ex: A+, O-" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                        <Label text="Téléphone" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTel" promptText="07 XX XX XX XX" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <Label text="Email" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtEmail" promptText="Optionnel" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                        <Label text="Profession" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtProfession" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        <Label text="Adresse" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtAdresse" promptText="Quartier, commune" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+
+                        <Label text="Antécédents" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtAntecedents" promptText="Antécédents médicaux, allergies..."
+                                  prefRowCount="2" wrapText="true"
+                                  GridPane.rowIndex="6" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- ═══ Assurance (facultatif — jusqu'à 2) ═══ -->
+                <VBox spacing="12" styleClass="panel-form">
+                    <Label text="Assurance" styleClass="section-title"/>
+                    <Label text="Si le patient est assuré, choisissez la compagnie et saisissez le n° de police/carte. Le taux de prise en charge est appliqué automatiquement à la caisse. Laissez vide si le patient n'est pas assuré."
+                           styleClass="hint-label" wrapText="true"/>
+                    <GridPane hgap="18" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150"/>
+                            <ColumnConstraints minWidth="220" hgrow="ALWAYS"/>
+                            <ColumnConstraints minWidth="150"/>
+                            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Assurance principale" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbAssurance1" promptText="— Aucune (non assuré) —" maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="N° police / carte" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtPolice1" promptText="N° de carte d'assuré" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="2ᵉ assurance (option)" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbAssurance2" promptText="— Aucune —" maxWidth="Infinity"
+                                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="N° police / carte" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtPolice2" promptText="N° de carte d'assuré" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- ═══ Boutons (descendus, plus lisibles) ═══ -->
+                <HBox spacing="20" alignment="CENTER">
+                    <padding><Insets top="6" bottom="6"/></padding>
+                    <Button text="Nouveau" onAction="#nouveau" styleClass="btn-outline"
+                            style="-fx-font-size: 15px; -fx-padding: 14 40 14 40;"/>
+                    <Button text="💾  Enregistrer le patient" onAction="#enregistrer" styleClass="btn-success"
+                            style="-fx-font-size: 15px; -fx-padding: 14 40 14 40;"/>
+                </HBox>
+
+                <!-- ═══ Zone de confirmation (remplace l'ancien tableau) ═══ -->
+                <VBox alignment="CENTER" spacing="10" VBox.vgrow="ALWAYS">
+                    <padding><Insets top="10"/></padding>
+                    <Label fx:id="lblSucces" styleClass="success-label" visible="false" managed="false"
+                           wrapText="true" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="lblErreur" styleClass="error-label" visible="false" managed="false"
+                           wrapText="true" style="-fx-font-size: 14px;"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

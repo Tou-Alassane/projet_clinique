@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.StatistiquesController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1050" prefHeight="680"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="📊  Statistiques" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="↻ Actualiser" onAction="#actualiser" styleClass="btn-header"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="22" styleClass="page-content"
+              style="-fx-background-color: #EFF7F8;"
+              VBox.vgrow="ALWAYS" maxHeight="Infinity">
+            <VBox spacing="6" styleClass="welcome-banner">
+                <Label text="États de gestion — MIAGE Health" styleClass="welcome-title"/>
+                <Label text="Indicateurs clés pour le pilotage de la clinique" styleClass="welcome-text"/>
+            </VBox>
+            <GridPane hgap="20" vgap="20" alignment="CENTER" maxWidth="Infinity">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                </columnConstraints>
+                <VBox styleClass="stat-box, stat-teal" GridPane.columnIndex="0" GridPane.rowIndex="0" maxWidth="Infinity">
+                    <Label fx:id="lblMedecins" styleClass="stat-value" text="0"/>
+                    <Label text="Médecins disponibles" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-box, stat-sky" GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity">
+                    <Label fx:id="lblRdv" styleClass="stat-value" text="0"/>
+                    <Label text="Rendez-vous en attente" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-box, stat-mint" GridPane.columnIndex="0" GridPane.rowIndex="1" maxWidth="Infinity">
+                    <Label fx:id="lblConsultations" styleClass="stat-value" text="0"/>
+                    <Label text="Consultations aujourd'hui" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-box, stat-teal" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity">
+                    <Label fx:id="lblPatients" styleClass="stat-value" text="0"/>
+                    <Label text="Patients enregistrés" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-box, stat-gold" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" maxWidth="Infinity">
+                    <Label fx:id="lblRecettes" styleClass="stat-value" text="0"/>
+                    <Label text="Recettes du jour (FCFA)" styleClass="stat-label"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

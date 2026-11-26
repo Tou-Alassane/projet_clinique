@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.AccueilAdminController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+
+    <top>
+        <VBox>
+            <!-- Barre 1 : logo + utilisateur connecté + déconnexion -->
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="16">
+                <padding><Insets top="14" right="28" bottom="14" left="28"/></padding>
+                <Label text="✚" styleClass="logo-icon"/>
+                <VBox spacing="2">
+                    <Label text="MIAGE Health" styleClass="logo-title"/>
+                    <Label fx:id="lblAdmin" text="Administration" styleClass="logo-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Déconnexion" onAction="#deconnecter" styleClass="btn-header"/>
+            </HBox>
+            <!-- Barre 2 : navigation (descendue, lisible, s'adapte à la largeur) -->
+            <FlowPane hgap="12" vgap="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #0B6E6E; -fx-padding: 12 28 14 28;">
+                <Button text="➕ Nouveau patient" onAction="#ouvrirPatients"      styleClass="btn-header"/>
+                <Button text="📇 Liste patients"  onAction="#ouvrirListePatients" styleClass="btn-header"/>
+                <Button text="📅 Rendez-vous"     onAction="#ouvrirRdv"           styleClass="btn-header"/>
+                <Button text="🩺 Consultations"   onAction="#ouvrirConsultations" styleClass="btn-header"/>
+                <Button text="📋 Facturation"     onAction="#ouvrirFactures"      styleClass="btn-header"/>
+                <Button text="🩹 Nouveau médecin" onAction="#ouvrirInscription"   styleClass="btn-header"/>
+                <Button text="🩺 Liste médecins"  onAction="#ouvrirListeMedecins" styleClass="btn-header"/>
+                <Button text="📊 Statistiques"    onAction="#ouvrirStatistiques"  styleClass="btn-header"/>
+                <Button text="🧾 Traçabilité"     onAction="#ouvrirTraces"        styleClass="btn-header"/>
+            </FlowPane>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: #EFF7F8; -fx-background: #EFF7F8;"
+                    hbarPolicy="NEVER">
+            <VBox spacing="22" style="-fx-background-color: #EFF7F8; -fx-padding: 24;">
+
+                <!-- Tableau de bord -->
+                <VBox spacing="6" styleClass="welcome-banner">
+                    <Label text="Tableau de bord — Administration" styleClass="welcome-title"/>
+                    <Label text="Vue d'ensemble de l'activité de la clinique" styleClass="welcome-text"/>
+                </VBox>
+
+                <HBox spacing="18">
+                    <VBox styleClass="stat-box, stat-teal">
+                        <Label fx:id="lblMedecins" styleClass="stat-value" text="0"/>
+                        <Label text="Médecins disponibles" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-box, stat-sky">
+                        <Label fx:id="lblPatients" styleClass="stat-value" text="0"/>
+                        <Label text="Patients enregistrés" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-box, stat-mint">
+                        <Label fx:id="lblRdv" styleClass="stat-value" text="0"/>
+                        <Label text="RDV en attente" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-box, stat-gold">
+                        <Label fx:id="lblRecettes" styleClass="stat-value" text="0"/>
+                        <Label text="Recettes du jour" styleClass="stat-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Notifications de reports -->
+                <VBox spacing="10" styleClass="panel-form">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="🔔  Notifications — Reports de RDV" styleClass="section-title"/>
+                        <Label fx:id="lblBadgeNotif" visible="false" managed="false"
+                                style="-fx-background-color: #D64545;
+                                        -fx-text-fill: white;
+                                        -fx-background-radius: 12;
+                                        -fx-padding: 2 8 2 8;
+                                        -fx-font-weight: bold;
+                                        -fx-font-size: 11px;" text="0"/>
+                    </HBox>
+                    <Label text="Ces patients ont un RDV reporté par leur médecin. Appelez-les pour les informer."
+                            styleClass="hint-label" wrapText="true"/>
+                    <TableView fx:id="tableReports" prefHeight="240" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colRepDate"      text="Date notif"      prefWidth="140"/>
+                            <TableColumn fx:id="colRepMedecin"   text="Médecin"         prefWidth="150"/>
+                            <TableColumn fx:id="colRepPatient"   text="Patient"         prefWidth="150"/>
+                            <TableColumn fx:id="colRepAncienne"  text="Ancienne date"   prefWidth="140"/>
+                            <TableColumn fx:id="colRepNouvelle"  text="Nouvelle date"   prefWidth="140"/>
+                            <TableColumn fx:id="colRepMotif"     text="Motif du report" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+                    <Button text="✓ Marquer comme traité" onAction="#marquerLu" styleClass="btn-success"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

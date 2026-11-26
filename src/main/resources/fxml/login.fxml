@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.LoginController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="520" prefHeight="520"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <VBox styleClass="header" alignment="CENTER" spacing="4">
+            <padding><Insets top="28" right="24" bottom="28" left="24"/></padding>
+            <Label text="✚" styleClass="logo-icon"/>
+            <Label text="MIAGE Health" styleClass="logo-title"/>
+            <Label text="Clinique médicale — Cocody, Abidjan" styleClass="logo-subtitle"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox styleClass="login-wrapper" alignment="CENTER"
+              style="-fx-background-color: linear-gradient(to bottom, #D8EEEF, #EFF7F8 35%, #EFF7F8);"
+              VBox.vgrow="ALWAYS" maxHeight="Infinity">
+            <VBox spacing="16" styleClass="login-card">
+                <padding><Insets top="32" right="36" bottom="32" left="36"/></padding>
+                <Label text="Connexion sécurisée" styleClass="section-title"/>
+                <Label text="Espace administrateur et médecins" styleClass="hint-label"/>
+                <GridPane hgap="12" vgap="14">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110"/>
+                        <ColumnConstraints minWidth="240" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Identifiant" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtLogin" promptText="Votre identifiant"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Mot de passe" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="txtPassword" promptText="••••••••"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Label fx:id="lblErreur" styleClass="error-label" visible="false" managed="false" wrapText="true"/>
+                <Button text="Se connecter" onAction="#onConnexion" styleClass="btn-primary" maxWidth="Infinity"/>
+                <Label text="Admin démo : admin / admin  |  Médecin démo : dr.konan / 1234"
+                       styleClass="hint-label" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

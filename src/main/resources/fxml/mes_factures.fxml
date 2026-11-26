@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.MesFacturesController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="900" prefHeight="550"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="📋  Mes factures" styleClass="page-title"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12" styleClass="page-content"
+              style="-fx-background-color: #EFF7F8;"
+              VBox.vgrow="ALWAYS" maxHeight="Infinity">
+            <TableView fx:id="tableFactures" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNum" text="N° Facture" prefWidth="150"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="160"/>
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="130"/>
+                    <TableColumn fx:id="colPaye" text="Payé" prefWidth="130"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

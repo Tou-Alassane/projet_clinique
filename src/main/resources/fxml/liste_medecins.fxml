@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.ListeMedecinsController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1080" prefHeight="720"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="14" right="28" bottom="14" left="28"/></padding>
+            <Label text="✚" styleClass="logo-icon"/>
+            <VBox spacing="2">
+                <Label text="MIAGE Health — Médecins" styleClass="logo-title"/>
+                <Label fx:id="lblUtilisateur" text="" styleClass="logo-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Accueil" onAction="#retour" styleClass="btn-header"/>
+            <Button text="Déconnexion" onAction="#deconnecter" styleClass="btn-header"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="14" style="-fx-background-color: #EFF7F8;" maxHeight="Infinity">
+            <padding><Insets top="18" right="24" bottom="20" left="24"/></padding>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Liste des médecins" styleClass="section-title"/>
+                <Label fx:id="lblCompte" text="0 médecin(s)" styleClass="hint-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtRecherche" promptText="🔍 Rechercher (nom, spécialité, identifiant)" prefWidth="320"/>
+                <Button text="↻ Actualiser" onAction="#charger" styleClass="btn-outline"/>
+                <Button text="➕ Nouveau médecin" onAction="#nouveauMedecin" styleClass="btn-success"/>
+            </HBox>
+
+            <TableView fx:id="tableMedecins" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNom"        text="Médecin"       prefWidth="200"/>
+                    <TableColumn fx:id="colSpecialite" text="Spécialité"    prefWidth="180"/>
+                    <TableColumn fx:id="colGrade"      text="Grade"         prefWidth="130"/>
+                    <TableColumn fx:id="colContact"    text="Contact"       prefWidth="130"/>
+                    <TableColumn fx:id="colLogin"      text="Identifiant"   prefWidth="130"/>
+                    <TableColumn fx:id="colDispo"      text="Disponibilité" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

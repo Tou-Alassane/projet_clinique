@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.TracesController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1050" prefHeight="680"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="🛡️  Journal d'audit — Traçabilité des opérations" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="↻ Actualiser" onAction="#actualiser" styleClass="btn-header"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="15" styleClass="page-content"
+              style="-fx-background-color: #EFF7F8;"
+              VBox.vgrow="ALWAYS" maxHeight="Infinity">
+            <VBox spacing="6" styleClass="welcome-banner">
+                <Label text="Traçabilité et Audit en temps réel" styleClass="welcome-title"/>
+                <Label text="Visualisez l'ensemble des opérations effectuées par le personnel et les patients sur la plateforme." styleClass="welcome-text"/>
+            </VBox>
+            <TableView fx:id="tableTraces" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date &amp; Heure" prefWidth="170"/>
+                    <TableColumn fx:id="colActeur" text="Acteur" prefWidth="220"/>
+                    <TableColumn fx:id="colAction" text="Action" prefWidth="170"/>
+                    <TableColumn fx:id="colDetails" text="Détails de l'opération" prefWidth="460"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

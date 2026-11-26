@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.MesConsultationsController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="900" prefHeight="550"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="🩺  Mes consultations" styleClass="page-title"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12" styleClass="page-content"
+              style="-fx-background-color: #EFF7F8;"
+              VBox.vgrow="ALWAYS" maxHeight="Infinity">
+            <TableView fx:id="tableConsult" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="160"/>
+                    <TableColumn fx:id="colMedecin" text="Médecin" prefWidth="200"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="110"/>
+                    <TableColumn fx:id="colDiagnostic" text="Diagnostic" prefWidth="280"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

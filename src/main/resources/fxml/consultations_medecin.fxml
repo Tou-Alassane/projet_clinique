@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.ConsultationsMedecinController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1200" prefHeight="760"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Retour" onAction="#retour" styleClass="btn-header"/>
+            <Label text="🩺  Mes consultations" styleClass="page-title"/>
+        </HBox>
+    </top>
+    <center>
+        <HBox spacing="14" style="-fx-background-color: #EFF7F8; -fx-padding: 16;" maxHeight="Infinity">
+
+            <!-- ══ Gauche : patients à consulter ══ -->
+            <VBox spacing="10" prefWidth="320" maxWidth="340">
+                <Label text="Patients à consulter" styleClass="section-title"/>
+                <Label text="Sélectionnez un patient puis cliquez sur « Consulter »."
+                       styleClass="hint-label" wrapText="true"/>
+                <TableView fx:id="tableConsult" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colDate"    text="Date"    prefWidth="120"/>
+                        <TableColumn fx:id="colPatient" text="Patient" prefWidth="120"/>
+                        <TableColumn fx:id="colStatut"  text="Statut"  prefWidth="90"/>
+                    </columns>
+                </TableView>
+                <Button text="🩺  Consulter" onAction="#consulter" styleClass="btn-primary"
+                        maxWidth="Infinity" style="-fx-font-size: 14px; -fx-padding: 12 0 12 0;"/>
+            </VBox>
+
+            <!-- ══ Droite : dossier + actes (masqué tant qu'on n'a pas consulté) ══ -->
+            <StackPane HBox.hgrow="ALWAYS">
+                <Label fx:id="lblAucun" styleClass="hint-label" wrapText="true" maxWidth="420"
+                       text="Sélectionnez un patient dans la liste et cliquez sur « Consulter » pour ouvrir son dossier."/>
+
+                <ScrollPane fx:id="paneDetail" fitToWidth="true" visible="false" managed="false"
+                            style="-fx-background-color: transparent; -fx-background: transparent;"
+                            hbarPolicy="NEVER">
+                    <VBox spacing="12">
+                        <Label fx:id="lblEnTete" text="Consultation" styleClass="section-title"
+                               style="-fx-font-size: 17px;"/>
+
+                        <!-- Dossier patient (lecture) -->
+                        <VBox spacing="8" styleClass="panel-form">
+                            <Label text="📁 Dossier du patient" styleClass="section-title"/>
+                            <GridPane hgap="16" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="120"/>
+                                    <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+                                    <ColumnConstraints minWidth="110"/>
+                                    <ColumnConstraints minWidth="160" hgrow="ALWAYS"/>
+                                </columnConstraints>
+                                <Label text="Nom complet" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblDossierNom" styleClass="value-label" style="-fx-font-weight:bold;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Né(e) le" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <Label fx:id="lblDossierNaissance" styleClass="value-label" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                                <Label text="N° dossier" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblDossierDossier" styleClass="value-label" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Sexe" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <Label fx:id="lblDossierSexe" styleClass="value-label" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                                <Label text="Groupe sanguin" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblDossierGroupe" styleClass="value-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Téléphone" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                <Label fx:id="lblDossierTel" styleClass="value-label" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                                <Label text="Motif de la visite" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblDossierMotif" styleClass="value-label" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                                <Label text="Antécédents" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <Label fx:id="lblDossierAntecedents" wrapText="true" style="-fx-text-fill: #C83030;"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- Constantes vitales -->
+                        <VBox spacing="8" styleClass="panel-form">
+                            <Label text="📊 Constantes vitales" styleClass="section-title"/>
+                            <HBox spacing="12">
+                                <VBox spacing="4"><Label text="Taille (cm)" styleClass="field-label"/>
+                                    <TextField fx:id="txtTaille" promptText="170" prefWidth="90"/></VBox>
+                                <VBox spacing="4"><Label text="Poids (kg)" styleClass="field-label"/>
+                                    <TextField fx:id="txtPoids" promptText="65" prefWidth="90"/></VBox>
+                                <VBox spacing="4"><Label text="Temp (°C)" styleClass="field-label"/>
+                                    <TextField fx:id="txtTemp" promptText="37.5" prefWidth="90"/></VBox>
+                                <VBox spacing="4"><Label text="Tension" styleClass="field-label"/>
+                                    <TextField fx:id="txtTension" promptText="12/8" prefWidth="90"/></VBox>
+                                <VBox spacing="4"><Label text="Pouls (bpm)" styleClass="field-label"/>
+                                    <TextField fx:id="txtPouls" promptText="72" prefWidth="90"/></VBox>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Actes médicaux -->
+                        <VBox spacing="8" styleClass="panel-form">
+                            <Label text="📋 Diagnostic &amp; prescription" styleClass="section-title"/>
+                            <Label text="Diagnostic *" styleClass="field-label"/>
+                            <TextArea fx:id="txtDiagnostic" promptText="Diagnostic médical..." prefRowCount="3" wrapText="true"/>
+                            <Label text="Prescription / Ordonnance" styleClass="field-label"/>
+                            <TextArea fx:id="txtPrescription" promptText="Médicaments, posologie..." prefRowCount="3" wrapText="true"/>
+                            <HBox spacing="12">
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Acte médical réalisé" styleClass="field-label"/>
+                                    <TextField fx:id="txtActeMedical" promptText="Ex : suture, injection..." maxWidth="Infinity"/>
+                                </VBox>
+                                <VBox spacing="4">
+                                    <Label text="Date de contrôle" styleClass="field-label"/>
+                                    <DatePicker fx:id="dpControle" prefWidth="180"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Traitements -->
+                        <VBox spacing="8" styleClass="panel-form">
+                            <Label text="💊 Traitements prescrits" styleClass="section-title"/>
+                            <Label text="Médicaments, actes, examens — ils constituent la base de la facture à la caisse."
+                                   styleClass="hint-label" wrapText="true"/>
+                            <TableView fx:id="tableTraitements" prefHeight="180">
+                                <columns>
+                                    <TableColumn fx:id="colTrtLibelle" text="Traitement" prefWidth="180"/>
+                                    <TableColumn fx:id="colTrtType"    text="Type"       prefWidth="110"/>
+                                    <TableColumn fx:id="colTrtDosage"  text="Dosage"     prefWidth="120"/>
+                                    <TableColumn fx:id="colTrtQte"     text="Qté"        prefWidth="50"/>
+                                    <TableColumn fx:id="colTrtPrix"    text="Prix unit." prefWidth="90"/>
+                                </columns>
+                            </TableView>
+                            <Label fx:id="lblTotalTraitements" style="-fx-font-weight: bold; -fx-text-fill: #0B6E6E;"/>
+
+                            <Separator/>
+                            <Label text="Ajouter un traitement" styleClass="section-title" style="-fx-font-size: 13px;"/>
+                            <HBox spacing="8">
+                                <TextField fx:id="txtTrtLibelle" promptText="Nom médicament / acte *" HBox.hgrow="ALWAYS"/>
+                                <ComboBox fx:id="cbTrtType" prefWidth="140"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <TextField fx:id="txtTrtDosage" promptText="Dosage" HBox.hgrow="ALWAYS"/>
+                                <TextField fx:id="txtTrtDuree"  promptText="Durée"  HBox.hgrow="ALWAYS"/>
+                                <TextField fx:id="txtTrtQte"    promptText="Qté"    prefWidth="60"/>
+                                <TextField fx:id="txtTrtPrix"   promptText="Prix"   prefWidth="90"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <Button text="+ Ajouter"   onAction="#ajouterTraitement"   styleClass="btn-success"/>
+                                <Button text="✕ Supprimer" onAction="#supprimerTraitement" styleClass="btn-secondary"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Actions -->
+                        <HBox spacing="12" alignment="CENTER_RIGHT">
+                            <padding><Insets bottom="8"/></padding>
+                            <Button text="Fermer" onAction="#fermer" styleClass="btn-outline"/>
+                            <Button text="✓  Clôturer la consultation" onAction="#terminerConsultation"
+                                    styleClass="btn-primary" style="-fx-font-size: 14px; -fx-padding: 12 28 12 28;"/>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </StackPane>
+        </HBox>
+    </center>
+</BorderPane>

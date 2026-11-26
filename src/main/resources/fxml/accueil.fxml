@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.AccueilController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="1050" prefHeight="680"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="14" right="28" bottom="14" left="28"/></padding>
+            <Label text="✚" styleClass="logo-icon"/>
+            <VBox spacing="2">
+                <Label text="MIAGE Health" styleClass="logo-title"/>
+                <Label fx:id="lblSousTitreHeader" text="Cocody — Gestion des consultations" styleClass="logo-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblUtilisateur" styleClass="user-badge"/>
+            <Button text="Déconnexion" onAction="#onDeconnexion" styleClass="btn-header"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: #EFF7F8; -fx-background: #EFF7F8;"
+                    hbarPolicy="NEVER">
+            <VBox spacing="22" styleClass="page-content"
+                  style="-fx-background-color: #EFF7F8;"
+                  VBox.vgrow="ALWAYS">
+            <VBox spacing="6" styleClass="welcome-banner">
+                <Label fx:id="lblTitreAccueil" text="Tableau de bord" styleClass="welcome-title"/>
+                <Label fx:id="lblSousTitreAccueil" text="Vue d'ensemble" styleClass="welcome-text"/>
+            </VBox>
+
+            <!-- Tableau de bord personnel / admin -->
+            <VBox fx:id="boxStatsClinique" spacing="12">
+                <HBox spacing="18" alignment="CENTER_LEFT">
+                    <VBox fx:id="statMedecins" styleClass="stat-box, stat-teal">
+                        <Label fx:id="lblMedecins" styleClass="stat-value" text="0"/>
+                        <Label text="Médecins disponibles" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox fx:id="statRdv" styleClass="stat-box, stat-sky">
+                        <Label fx:id="lblRdv" styleClass="stat-value" text="0"/>
+                        <Label text="RDV en attente" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox fx:id="statConsultations" styleClass="stat-box, stat-mint">
+                        <Label fx:id="lblConsultations" styleClass="stat-value" text="0"/>
+                        <Label text="Consultations du jour" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox fx:id="statRecettes" styleClass="stat-box, stat-gold">
+                        <Label fx:id="lblRecettes" styleClass="stat-value" text="0"/>
+                        <Label text="Recettes du jour (FCFA)" styleClass="stat-label"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <Label fx:id="lblTitreMenu" text="Modules" styleClass="section-title"/>
+
+            <!-- Menu personnel de la clinique -->
+            <FlowPane fx:id="menuPersonnel" hgap="14" vgap="14" prefWrapLength="980">
+                <Button fx:id="btnPatients" text="👥  Patients" onAction="#ouvrirPatients"
+                        styleClass="btn-module" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnRdv" text="📅  Rendez-vous" onAction="#ouvrirRdv"
+                        styleClass="btn-module" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnConsultations" text="🩺  Consultations" onAction="#ouvrirConsultations"
+                        styleClass="btn-module" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnFactures" text="📋  Facturation" onAction="#ouvrirFactures"
+                        styleClass="btn-module, btn-module-accent" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnStats" text="📊  Statistiques" onAction="#ouvrirStatistiques"
+                        styleClass="btn-module, btn-module-accent" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnInterventions" text="🏥  Interventions" onAction="#ouvrirInterventions"
+                        styleClass="btn-module" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnTraces" text="🛡️  Audit Logs" onAction="#ouvrirTraces"
+                        styleClass="btn-module, btn-module-accent" prefWidth="190" prefHeight="72"/>
+                <Button fx:id="btnPersonnel" text="👤  Gestion Personnel" onAction="#ouvrirGestionPersonnel"
+                        styleClass="btn-module, btn-module-accent" prefWidth="190" prefHeight="72"/>
+            </FlowPane>
+
+            <!-- Menu espace patient (client) -->
+            <FlowPane fx:id="menuPatient" hgap="14" vgap="14" prefWrapLength="980" visible="false" managed="false">
+                <Button fx:id="btnMonDossier" text="📁  Mon dossier" onAction="#ouvrirMonDossier"
+                        styleClass="btn-module" prefWidth="220" prefHeight="72"/>
+                <Button fx:id="btnMesRdv" text="📅  Mes rendez-vous" onAction="#ouvrirMesRdv"
+                        styleClass="btn-module" prefWidth="220" prefHeight="72"/>
+                <Button fx:id="btnMesConsultations" text="🩺  Mes consultations" onAction="#ouvrirMesConsultations"
+                        styleClass="btn-module" prefWidth="220" prefHeight="72"/>
+                <Button fx:id="btnMesFactures" text="📋  Mes factures" onAction="#ouvrirMesFactures"
+                        styleClass="btn-module, btn-module-accent" prefWidth="220" prefHeight="72"/>
+            </FlowPane>
+        </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

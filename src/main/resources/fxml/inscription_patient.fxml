@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane maxHeight="Infinity" maxWidth="Infinity" prefHeight="520" prefWidth="520" style="-fx-background-color: #EFF7F8;" styleClass="app-root" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="brou.djire.tou.projet_clinique.controller.InscriptionPatientController">
+    <top>
+        <VBox alignment="CENTER_LEFT" spacing="4" styleClass="header">
+            <padding><Insets bottom="22" left="24" right="24" top="22" /></padding>
+            <Label styleClass="logo-icon" text="✚" />
+            <Label styleClass="logo-title" text="Espace patient" />
+            <Label styleClass="logo-subtitle" text="Créer votre compte en ligne" />
+        </VBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER" maxHeight="Infinity" style="-fx-background-color: linear-gradient(to bottom, #D8EEEF, #EFF7F8 35%, #EFF7F8);" styleClass="login-wrapper" VBox.vgrow="ALWAYS">
+            <VBox spacing="14" styleClass="login-card">
+                <padding><Insets bottom="28" left="32" right="32" top="28" /></padding>
+                <Label styleClass="section-title" text="Inscription patient" />
+                <Label styleClass="hint-label" text="Votre dossier doit déjà exister à l'accueil de la clinique (n° de dossier)." wrapText="true" />
+                <Label styleClass="field-label" text="N° de dossier *" />
+                <TextField fx:id="txtDossier" promptText="ex: DOS-2026-001" />
+                <Label styleClass="field-label" text="Identifiant *" />
+                <TextField fx:id="txtLogin" promptText="Choisissez un identifiant" />
+                <Label styleClass="field-label" text="Mot de passe *" />
+                <PasswordField fx:id="txtPassword" />
+                <Label styleClass="field-label" text="Confirmation *" />
+                <PasswordField fx:id="txtConfirm" />
+                <Label fx:id="lblErreur" managed="false" styleClass="error-label" visible="false" wrapText="true" />
+                <Label fx:id="lblSucces" managed="false" styleClass="success-label" visible="false" wrapText="true" />
+                <Button maxWidth="Infinity" onAction="#onInscription" styleClass="btn-success" text="Créer mon compte patient" />
+                <HBox alignment="CENTER" spacing="16">
+                    <Hyperlink onAction="#retourConnexion" text="← Connexion" />
+                    <Hyperlink onAction="#inscriptionPersonnel" text="Personnel de la clinique" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

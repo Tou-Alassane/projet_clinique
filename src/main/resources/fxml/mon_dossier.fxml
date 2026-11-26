@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="brou.djire.tou.projet_clinique.controller.MonDossierController"
+            styleClass="app-root" stylesheets="@../css/styles.css"
+            prefWidth="800" prefHeight="600"
+            style="-fx-background-color: #EFF7F8;"
+            maxWidth="Infinity" maxHeight="Infinity">
+
+    <top>
+        <HBox styleClass="header-compact" spacing="14" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="28" bottom="12" left="28"/></padding>
+            <Button text="← Accueil" onAction="#retourAccueil" styleClass="btn-header"/>
+            <Label text="📁  Mon dossier médical" styleClass="page-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: #EFF7F8; -fx-background: #EFF7F8;"
+                    hbarPolicy="NEVER">
+            <VBox alignment="CENTER" spacing="20"
+                  style="-fx-background-color: #EFF7F8;"
+                  maxWidth="Infinity">
+                <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                <!-- Carte avatar + nom -->
+                <VBox alignment="CENTER" spacing="10"
+                      style="-fx-background-color: linear-gradient(to bottom right, #0B6E6E, #14A3A3);
+                             -fx-background-radius: 18;
+                             -fx-padding: 28 40 28 40;
+                             -fx-effect: dropshadow(gaussian, rgba(11,110,110,0.30), 18, 0, 0, 5);"
+                      maxWidth="680">
+
+                    <!-- Icône avatar -->
+                    <Label text="👤"
+                           style="-fx-font-size: 52px;
+                                  -fx-background-color: rgba(255,255,255,0.15);
+                                  -fx-background-radius: 50;
+                                  -fx-padding: 14 18 14 18;"/>
+
+                    <Label fx:id="lblNom"
+                           style="-fx-font-size: 24px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: white;"/>
+
+                    <!-- Badge numéro dossier -->
+                    <HBox alignment="CENTER" spacing="8">
+                        <Label text="📋"
+                               style="-fx-font-size: 13px; -fx-text-fill: #C8ECEB;"/>
+                        <Label fx:id="lblDossier"
+                               style="-fx-font-size: 13px;
+                                      -fx-text-fill: #C8ECEB;
+                                      -fx-font-weight: bold;
+                                      -fx-background-color: rgba(255,255,255,0.15);
+                                      -fx-background-radius: 12;
+                                      -fx-padding: 4 14 4 14;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Grille des informations -->
+                <VBox spacing="12" maxWidth="680"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 16;
+                             -fx-border-color: #D0E8EA;
+                             -fx-border-radius: 16;
+                             -fx-border-width: 1;
+                             -fx-effect: dropshadow(gaussian, rgba(11,110,110,0.08), 14, 0, 0, 4);
+                             -fx-padding: 24 32 24 32;">
+
+                    <Label text="Informations personnelles"
+                           style="-fx-font-size: 14px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #084F4F;
+                                  -fx-padding: 0 0 8 0;
+                                  -fx-border-color: transparent transparent #D0E8EA transparent;
+                                  -fx-border-width: 0 0 1.5 0;"/>
+
+                    <!-- Ligne : Date de naissance -->
+                    <HBox spacing="0" alignment="CENTER_LEFT"
+                          style="-fx-background-color: #F5FBFB;
+                                 -fx-background-radius: 10;
+                                 -fx-padding: 14 18 14 18;">
+                        <Label text="🎂"
+                               style="-fx-font-size: 18px; -fx-min-width: 36;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Date de naissance"
+                                   style="-fx-font-size: 11px;
+                                          -fx-text-fill: #7A9AA0;
+                                          -fx-font-weight: bold;"/>
+                            <Label fx:id="lblNaissance"
+                                   style="-fx-font-size: 14px;
+                                          -fx-text-fill: #1C3D42;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Ligne : Téléphone -->
+                    <HBox spacing="0" alignment="CENTER_LEFT"
+                          style="-fx-background-color: #F5FBFB;
+                                 -fx-background-radius: 10;
+                                 -fx-padding: 14 18 14 18;">
+                        <Label text="📞"
+                               style="-fx-font-size: 18px; -fx-min-width: 36;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Téléphone"
+                                   style="-fx-font-size: 11px;
+                                          -fx-text-fill: #7A9AA0;
+                                          -fx-font-weight: bold;"/>
+                            <Label fx:id="lblTel"
+                                   style="-fx-font-size: 14px;
+                                          -fx-text-fill: #1C3D42;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Ligne : Adresse -->
+                    <HBox spacing="0" alignment="CENTER_LEFT"
+                          style="-fx-background-color: #F5FBFB;
+                                 -fx-background-radius: 10;
+                                 -fx-padding: 14 18 14 18;">
+                        <Label text="📍"
+                               style="-fx-font-size: 18px; -fx-min-width: 36;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Adresse"
+                                   style="-fx-font-size: 11px;
+                                          -fx-text-fill: #7A9AA0;
+                                          -fx-font-weight: bold;"/>
+                            <Label fx:id="lblAdresse" wrapText="true"
+                                   style="-fx-font-size: 14px;
+                                          -fx-text-fill: #1C3D42;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Ligne : Assurance -->
+                    <HBox spacing="0" alignment="CENTER_LEFT"
+                          style="-fx-background-color: #EDF8F2;
+                                 -fx-background-radius: 10;
+                                 -fx-border-color: #A8DCC0;
+                                 -fx-border-radius: 10;
+                                 -fx-border-width: 1;
+                                 -fx-padding: 14 18 14 18;">
+                        <Label text="🛡️"
+                               style="-fx-font-size: 18px; -fx-min-width: 36;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Assurance"
+                                   style="-fx-font-size: 11px;
+                                          -fx-text-fill: #1E8A5A;
+                                          -fx-font-weight: bold;"/>
+                            <Label fx:id="lblAssurance"
+                                   style="-fx-font-size: 14px;
+                                          -fx-text-fill: #1E8A5A;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+                        <Label text="✓ Couvert"
+                               style="-fx-font-size: 11px;
+                                      -fx-text-fill: #1E8A5A;
+                                      -fx-background-color: #C8EDD8;
+                                      -fx-background-radius: 8;
+                                      -fx-padding: 3 10 3 10;
+                                      -fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Note de confidentialité -->
+                <HBox alignment="CENTER" spacing="8" maxWidth="680">
+                    <Label text="🔒"
+                           style="-fx-font-size: 12px; -fx-text-fill: #7A9AA0;"/>
+                    <Label text="Vos données médicales sont confidentielles et sécurisées — MIAGE Health"
+                           style="-fx-font-size: 11px;
+                                  -fx-text-fill: #7A9AA0;
+                                  -fx-font-style: italic;"/>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
